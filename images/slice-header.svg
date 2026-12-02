@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320" role="img" aria-labelledby="title desc">
+  <title id="title">Устройство среза в Go</title>
+  <desc id="desc">Заголовок среза состоит из указателя, длины и ёмкости и ссылается на массив.</desc>
+  <rect width="820" height="320" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Заголовок среза</text>
+
+  <rect x="30" y="60" width="150" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="105" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1e3a8a">ptr *T</text>
+  <text x="105" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1e3a8a">адрес массива</text>
+
+  <rect x="190" y="60" width="130" height="70" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="255" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#14532d">len = 3</text>
+  <text x="255" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#14532d">доступные элементы</text>
+
+  <rect x="330" y="60" width="130" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="395" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350f">cap = 5</text>
+  <text x="395" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#78350f">до перевыделения</text>
+
+  <line x1="105" y1="130" x2="105" y2="190" stroke="#2563eb" stroke-width="2"/>
+  <line x1="105" y1="190" x2="150" y2="190" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="150,190 138,184 138,196" fill="#2563eb"/>
+
+  <text x="470" y="210" font-family="Arial, sans-serif" font-size="14" fill="#374151">Базовый массив (может быть общим для нескольких срезов)</text>
+
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+    <rect x="150" y="225" width="90" height="56" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+    <text x="195" y="260" fill="#111827">10</text>
+    <rect x="240" y="225" width="90" height="56" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+    <text x="285" y="260" fill="#111827">20</text>
+    <rect x="330" y="225" width="90" height="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/>
+    <text x="375" y="260" fill="#111827">30</text>
+    <rect x="420" y="225" width="90" height="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/>
+    <text x="465" y="260" fill="#111827">40</text>
+    <rect x="510" y="225" width="90" height="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/>
+    <text x="555" y="260" fill="#111827">50</text>
+  </g>
+  <text x="420" y="305" font-family="Arial, sans-serif" font-size="14" fill="#1e3a8a">s := arr[2:5] — len = 3, cap = 3 (если arr длиной 5)</text>
+</svg>

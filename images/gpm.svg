@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-labelledby="title desc">
+  <title id="title">Модель GPM планировщика Go</title>
+  <desc id="desc">Горутины G распределяются по процессорам P, которые выполняются на потоках ОС M. Есть глобальная очередь и netpoller.</desc>
+  <rect width="900" height="460" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Планировщик Go: G — P — M</text>
+
+  <rect x="30" y="70" width="230" height="150" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="145" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#4c1d95">G — горутины</text>
+  <text x="145" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4c1d95">небольшой стек, растёт</text>
+  <g font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+    <rect x="45" y="140" width="55" height="30" rx="5" fill="#ddd6fe" stroke="#7c3aed"/>
+    <text x="72" y="160" fill="#4c1d95">G1</text>
+    <rect x="108" y="140" width="55" height="30" rx="5" fill="#ddd6fe" stroke="#7c3aed"/>
+    <text x="135" y="160" fill="#4c1d95">G2</text>
+    <rect x="171" y="140" width="55" height="30" rx="5" fill="#ddd6fe" stroke="#7c3aed"/>
+    <text x="198" y="160" fill="#4c1d95">G3</text>
+    <rect x="45" y="178" width="55" height="30" rx="5" fill="#ddd6fe" stroke="#7c3aed"/>
+    <text x="72" y="198" fill="#4c1d95">G4</text>
+    <rect x="108" y="178" width="55" height="30" rx="5" fill="#ddd6fe" stroke="#7c3aed"/>
+    <text x="135" y="198" fill="#4c1d95">G5</text>
+    <rect x="171" y="178" width="55" height="30" rx="5" fill="#ddd6fe" stroke="#7c3aed"/>
+    <text x="198" y="198" fill="#4c1d95">G6</text>
+  </g>
+
+  <line x1="260" y1="145" x2="320" y2="145" stroke="#6b7280" stroke-width="2"/>
+  <polygon points="320,145 308,139 308,151" fill="#6b7280"/>
+
+  <rect x="325" y="70" width="240" height="150" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="445" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#14532d">P — процессор</text>
+  <text x="445" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#14532d">локальная очередь, контекст</text>
+  <rect x="345" y="140" width="200" height="40" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+  <text x="445" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#14532d">локальная runqueue (до 256)</text>
+  <text x="445" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#14532d">GOMAXPROCS = число P</text>
+
+  <line x1="565" y1="145" x2="625" y2="145" stroke="#6b7280" stroke-width="2"/>
+  <polygon points="625,145 613,139 613,151" fill="#6b7280"/>
+
+  <rect x="630" y="70" width="230" height="150" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="745" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#78350f">M — поток ОС</text>
+  <text x="745" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#78350f">исполняет Go-код</text>
+  <rect x="660" y="142" width="170" height="34" rx="6" fill="#fde68a" stroke="#d97706"/>
+  <text x="745" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#78350f">ядро CPU</text>
+  <text x="745" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#78350f">M должен владеть P</text>
+
+  <rect x="325" y="270" width="250" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="450" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1e3a8a">Глобальная очередь</text>
+  <text x="450" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1e3a8a">если локальная пуста</text>
+
+  <rect x="630" y="270" width="230" height="80" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="745" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#831843">Netpoller</text>
+  <text x="745" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#831843">epoll / kqueue</text>
+
+  <text x="30" y="400" font-family="Arial, sans-serif" font-size="14" fill="#374151">Work stealing: P без задач забирает горутины у другого P.</text>
+  <text x="30" y="424" font-family="Arial, sans-serif" font-size="14" fill="#374151">Сетевые операции не занимают M: горутина паркуется до готовности данных.</text>
+  <text x="30" y="448" font-family="Arial, sans-serif" font-size="14" fill="#374151">Блокирующий syscall освобождает P для другого M.</text>
+</svg>

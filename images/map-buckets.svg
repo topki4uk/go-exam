@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="380" viewBox="0 0 840 380" role="img" aria-labelledby="title desc">
+  <title id="title">Классическая схема хеш-таблицы Go</title>
+  <desc id="desc">Ключ хешируется, попадает в бакет, бакет хранит до восьми пар ключ-значение и ссылку на overflow-бакет.</desc>
+  <rect width="840" height="380" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Мапа: бакеты и переполнение</text>
+
+  <rect x="30" y="70" width="150" height="56" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="105" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#4c1d95">key → hash</text>
+
+  <line x1="180" y1="98" x2="235" y2="98" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="235,98 223,92 223,104" fill="#7c3aed"/>
+
+  <rect x="240" y="55" width="120" height="86" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="300" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#374151">старшие биты</text>
+  <text x="300" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#374151">выбирают бакет</text>
+
+  <line x1="360" y1="98" x2="410" y2="98" stroke="#6b7280" stroke-width="2"/>
+  <polygon points="410,98 400,92 400,104" fill="#6b7280"/>
+
+  <g font-family="Arial, sans-serif" font-size="13">
+    <rect x="415" y="45" width="200" height="110" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="425" y="67" fill="#1e3a8a" font-weight="bold">Bucket 0</text>
+    <text x="425" y="88" fill="#1e3a8a">tophash[8]</text>
+    <text x="425" y="108" fill="#1e3a8a">8 × (key, value)</text>
+    <text x="425" y="128" fill="#1e3a8a">overflow *bucket</text>
+
+    <rect x="415" y="180" width="200" height="110" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="425" y="202" fill="#1e3a8a" font-weight="bold">Bucket 1</text>
+    <text x="425" y="223" fill="#1e3a8a">tophash[8]</text>
+    <text x="425" y="243" fill="#1e3a8a">8 × (key, value)</text>
+    <text x="425" y="263" fill="#1e3a8a">overflow *bucket</text>
+
+    <rect x="660" y="180" width="150" height="80" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="735" y="207" text-anchor="middle" fill="#78350f" font-weight="bold">overflow</text>
+    <text x="735" y="229" text-anchor="middle" fill="#78350f">bucket</text>
+    <text x="735" y="247" text-anchor="middle" fill="#78350f">(при переполнении)</text>
+  </g>
+
+  <line x1="615" y1="100" x2="660" y2="205" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="660,205 650,196 657,191" fill="#d97706"/>
+
+  <text x="30" y="335" font-family="Arial, sans-serif" font-size="14" fill="#374151">До Go 1.24 использовалась такая схема. В Go 1.24 мапы переведены на Swiss tables,</text>
+  <text x="30" y="358" font-family="Arial, sans-serif" font-size="14" fill="#374151">но пользовательский контракт тот же: хеш-таблица, O(1) в среднем, неупорядоченный обход.</text>
+</svg>

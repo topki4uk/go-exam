@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="230" viewBox="0 0 920 230" role="img" aria-labelledby="title desc">
+  <title id="title">Цепочка middleware</title>
+  <desc id="desc">Запрос проходит через логирование, rate limit, recovery, auth и попадает в handler.</desc>
+  <rect width="920" height="230" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Порядок middleware: внешний → внутренний</text>
+
+  <g font-family="Arial, sans-serif" font-size="14" text-anchor="middle">
+    <rect x="30" y="75" width="120" height="70" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="90" y="105" fill="#4c1d95" font-weight="bold">Request</text>
+    <text x="90" y="128" fill="#4c1d95">от клиента</text>
+
+    <rect x="180" y="75" width="130" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="245" y="105" fill="#1e3a8a" font-weight="bold">Logging</text>
+    <text x="245" y="128" fill="#1e3a8a">метод, путь, статус</text>
+
+    <rect x="340" y="75" width="130" height="70" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="405" y="105" fill="#14532d" font-weight="bold">Rate limit</text>
+    <text x="405" y="128" fill="#14532d">429 при превышении</text>
+
+    <rect x="500" y="75" width="130" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="565" y="105" fill="#78350f" font-weight="bold">Recovery</text>
+    <text x="565" y="128" fill="#78350f">panic → 500</text>
+
+    <rect x="660" y="75" width="130" height="70" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+    <text x="725" y="105" fill="#831843" font-weight="bold">Auth</text>
+    <text x="725" y="128" fill="#831843">401 без токена</text>
+
+    <rect x="820" y="75" width="70" height="70" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+    <text x="855" y="105" fill="#111827" font-weight="bold">Handler</text>
+    <text x="855" y="128" fill="#111827">бизнес</text>
+  </g>
+
+  <g stroke="#6b7280" stroke-width="2" fill="#6b7280">
+    <line x1="150" y1="110" x2="175" y2="110"/><polygon points="180,110 170,105 170,115"/>
+    <line x1="310" y1="110" x2="335" y2="110"/><polygon points="340,110 330,105 330,115"/>
+    <line x1="470" y1="110" x2="495" y2="110"/><polygon points="500,110 490,105 490,115"/>
+    <line x1="630" y1="110" x2="655" y2="110"/><polygon points="660,110 650,105 650,115"/>
+    <line x1="790" y1="110" x2="815" y2="110"/><polygon points="820,110 810,105 810,115"/>
+  </g>
+
+  <text x="30" y="185" font-family="Arial, sans-serif" font-size="14" fill="#374151">Ответ идёт в обратном порядке: handler → auth → recovery → rate limit → logging → client.</text>
+  <text x="30" y="210" font-family="Arial, sans-serif" font-size="14" fill="#374151">Поэтому logging снаружи видит финальный статус, а auth внутри — уже после rate limit.</text>
+</svg>
