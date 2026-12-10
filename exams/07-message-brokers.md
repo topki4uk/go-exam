@@ -324,4 +324,5 @@ Saga — распределённая транзакция через после
 - Microservices.io. Transactional outbox: <https://microservices.io/patterns/data/transactional-outbox.html>
 - `segmentio/kafka-go`: <https://github.com/segmentio/kafka-go>
 - `watermill` (событийная шина для Go): <https://github.com/ThreeDotsLabs/watermill>
+- Практические примеры outbox и saga — лекция 13: <https://github.com/MaxHayter/mipt-mts-golang-autumn-2026/tree/master/lectures/lecture-13>
 - Репозиторий курса: <https://github.com/MaxHayter/mipt-mts-golang-autumn-2026>

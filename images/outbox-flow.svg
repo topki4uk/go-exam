@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img" aria-labelledby="title desc">
+  <title id="title">Transactional Outbox</title>
+  <desc id="desc">Заказ и событие сохраняются в одной транзакции. Relay публикует событие из outbox в брокер и удаляет запись после успеха. Потребитель дедуплицирует события по ID.</desc>
+  <rect width="920" height="470" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Transactional Outbox: атомарная запись и надёжная публикация</text>
+
+  <rect x="30" y="70" width="250" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="155" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#14532d">Одна транзакция в БД</text>
+  <rect x="50" y="112" width="210" height="42" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="155" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#14532d">orders</text>
+  <rect x="50" y="164" width="210" height="42" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="155" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#14532d">outbox (event)</text>
+
+  <rect x="340" y="105" width="180" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="430" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1e3a8a">Relay</text>
+  <text x="430" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">читает pending</text>
+  <text x="430" y="171" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">публикует и удаляет</text>
+
+  <rect x="590" y="105" width="150" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="665" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#78350f">Broker</text>
+  <text x="665" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Kafka / RabbitMQ</text>
+
+  <rect x="590" y="250" width="290" height="120" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="735" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#831843">Consumer (идемпотентный)</text>
+  <text x="735" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#831843">seen[event.ID] — защита от дублей</text>
+  <text x="735" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#831843">бонус начисляется один раз</text>
+  <text x="735" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#831843">at-least-once → нужна дедупликация</text>
+
+  <g stroke="#6b7280" stroke-width="2" fill="#6b7280">
+    <line x1="280" y1="140" x2="335" y2="140"/><polygon points="340,140 330,135 330,145"/>
+    <line x1="520" y1="140" x2="585" y2="140"/><polygon points="590,140 580,135 580,145"/>
+    <line x1="665" y1="185" x2="665" y2="245"/><polygon points="665,250 660,240 670,240"/>
+  </g>
+
+  <path d="M 430 185 Q 430 230 200 235 Q 150 235 150 225" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <polygon points="150,225 145,235 155,235" fill="#2563eb"/>
+  <text x="300" y="240" font-family="Arial, sans-serif" font-size="11" fill="#2563eb">MarkSent после успешной публикации</text>
+
+  <rect x="30" y="270" width="520" height="90" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="50" y="296" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#991b1b">Плохо: два независимых действия (dual write)</text>
+  <text x="50" y="318" font-family="Arial, sans-serif" font-size="12" fill="#7f1d1d">1) заказ сохранён, 2) публикация упала → событие потеряно.</text>
+  <text x="50" y="338" font-family="Arial, sans-serif" font-size="12" fill="#7f1d1d">Либо публикация прошла, а коммит откатился → событие-фантом.</text>
+
+  <text x="30" y="400" font-family="Arial, sans-serif" font-size="14" fill="#374151">Событие фиксируется вместе с заказом в одной транзакции. Отдельный relay доставляет его повторно,</text>
+  <text x="30" y="424" font-family="Arial, sans-serif" font-size="14" fill="#374151">поэтому доставка получается at-least-once. Ровно-однократность обеспечивает идемпотентный потребитель.</text>
+  <text x="30" y="452" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">Это не замена exactly-once: возможна повторная доставка, её нужно уметь безопасно обрабатывать.</text>
+</svg>

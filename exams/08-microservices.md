@@ -503,4 +503,6 @@ OrderCreated → inventory reserves → InventoryReserved → payment charges
 - Microsoft. Circuit Breaker pattern: <https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker>
 - Microsoft. Retry pattern: <https://learn.microsoft.com/en-us/azure/architecture/patterns/retry>
 - Microservices.io: <https://microservices.io/patterns/index.html>
+- Репозиторий курса, лекция 10 (RPC, protobuf, gRPC, streaming, interceptors): <https://github.com/MaxHayter/mipt-mts-golang-autumn-2026/tree/master/lectures/lecture-10>
+- Лекция 10, gRPC-пример: <https://github.com/MaxHayter/mipt-mts-golang-autumn-2026/tree/master/lectures/lecture-10/05-grpc>
 - Репозиторий курса: <https://github.com/MaxHayter/mipt-mts-golang-autumn-2026>
